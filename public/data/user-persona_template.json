@@ -1,0 +1,432 @@
+{
+  "_meta": {
+    "_doc": "Digital Twin user-persona document. ONE file per user. Regenerated periodically (recommended: daily at 3 AM local time) by aggregating all feature collections. Used as RAG context for the digital twin LLM. Values are summaries/aggregates — NOT raw rows.",
+    "schema_version": "1.0.0",
+    "user_id": "<ObjectId>",
+    "generated_at": "<epoch_seconds>",
+    "valid_until": "<epoch_seconds — when to regenerate>",
+    "feature_completeness": {
+      "_doc": "Booleans + counts indicating which sections have data. Lets the LLM say 'I don't have your blood pressure data' instead of hallucinating.",
+      "has_cgm": "<boolean>",
+      "has_glucometer": "<boolean>",
+      "has_blood_pressure": "<boolean>",
+      "has_face_scan": "<boolean>",
+      "has_meals": "<boolean>",
+      "has_activity": "<boolean>",
+      "has_healthkit": "<boolean>",
+      "has_medications": "<boolean>",
+      "has_symptoms": "<boolean>",
+      "has_scale_parameters": "<boolean>",
+      "has_lab_reports": "<boolean>",
+      "has_smbg_guideline": "<boolean>"
+    }
+  },
+
+  "identity": {
+    "_doc": "Decrypted user PII + onboarding-derived demographics. Pulled from User collection, decrypted with user's AES key.",
+    "first_name": "<string>",
+    "last_name": "<string>",
+    "age_years": "<integer>",
+    "gender": "<Male | Female | Other>",
+    "language": "<en|hi|bn|es|fr|ml|kn|ta|te>",
+    "timezone": "<IANA tz, e.g. Asia/Kolkata>",
+    "country_code": "<+91>",
+    "anthropometry": {
+      "height_cm": "<number, normalized from User.height>",
+      "weight_kg": "<number, normalized from User.weight>",
+      "bmi": "<number>",
+      "bmi_category": "<Underweight | Normal | Overweight | Obese Class I | Obese Class II | Obese Class III>",
+      "bmr_kcal": "<integer, from User.bmr>",
+      "maintenance_calories_kcal": "<integer, from User.maintenance_calories>",
+      "weight_loss_calories_kcal": "<integer, from User.weight_loss_calories>"
+    }
+  },
+
+  "clinical_context": {
+    "_doc": "Derived from LifeStyle questionnaire answers (User.LifeStyle). Each answer maps onto a Questionnaire question by index per User/helper.js onboardingQuestions.",
+    "primary_goal": "<string, from Q1 — Managing weight | Diabetes control | etc.>",
+    "diet_type": ["<string from Q2 — vegetarian | vegan | non-veg | jain | etc.>"],
+    "allergies_and_restrictions": ["<string from Q3>"],
+    "diagnoses": ["<string from Q4 — Type 1 Diabetes | Type 2 Diabetes | Hypertension | None>"],
+    "is_diabetic": "<boolean — derived from Q4>",
+    "exercise_frequency": "<SEDENTARY | LIGHT | MODERATE | ACTIVE | VERY_ACTIVE | EXTRA_ACTIVE — from Q5>",
+    "ethnicity": "<string from Q6>"
+  },
+
+  "care_team": {
+    "_doc": "Doctor + program assignment. Useful for the LLM to know who 'your doctor' is.",
+    "assigned_doctor": {
+      "doctor_id": "<ObjectId>",
+      "name": "<Dr. First Last>",
+      "specialization": "<string>"
+    },
+    "current_program": {
+      "program_id": "<ObjectId>",
+      "program_name": "<string>",
+      "program_type": "<trial | paid>",
+      "enrollment_date": "<epoch_seconds>",
+      "expiry_date": "<epoch_seconds>",
+      "days_remaining": "<integer>"
+    },
+    "is_mrp_enrolled": "<boolean>",
+    "feature_usage_summary": {
+      "_doc": "FeatureUsage doc summary — current limits + remaining counts.",
+      "face_scan": { "remaining": "<int>", "limit": "<int>", "frequency": "<daily|weekly|monthly>" },
+      "food_log": { "remaining": "<int>", "limit": "<int>", "frequency": "<...>" },
+      "digital_twin": { "remaining": "<int>", "limit": "<int>", "frequency": "<...>" },
+      "doctor_consultation": { "remaining": "<int>", "limit": "<int>", "frequency": "<...>" }
+    }
+  },
+
+  "engagement": {
+    "_doc": "Derived from User flags + last_used_timestamp + recent activity counts.",
+    "registered_at": "<epoch_seconds>",
+    "last_active_at": "<epoch_seconds>",
+    "days_since_registration": "<integer>",
+    "days_since_last_active": "<integer>",
+    "onboarding_completed": "<boolean>",
+    "first_facescan_completed": "<boolean>",
+    "first_report_uploaded": "<boolean>",
+    "first_prescription_uploaded": "<boolean>",
+    "preferred_notification_categories": ["<CGM | Food | Glucometer | Medicine | Activity>"]
+  },
+
+  "cgm": {
+    "_doc": "Continuous Glucose Monitor — aggregate metrics from CGM.daily_stats and live data_points. Use latest active sensor; if expired, mark accordingly.",
+    "active_sensor": {
+      "device_name": "<string e.g. Freestyle Libre 3>",
+      "mac_address": "<string>",
+      "installed_at": "<epoch_seconds>",
+      "expires_at": "<epoch_seconds>",
+      "days_remaining": "<integer>",
+      "is_active": "<boolean>"
+    },
+    "rolling_30_day": {
+      "average_glucose_mgdl": "<number>",
+      "tir_percent": "<number — Time in 70-180 (diabetic) or 70-140 (non-diabetic)>",
+      "tar_level1_percent": "<number>",
+      "tbr_level1_percent": "<number>",
+      "mage_mgdl": "<number — Mean Absolute Glucose Excursion>",
+      "glucose_variability_cv_percent": "<number>",
+      "stability_score": "<number 60-100>",
+      "average_metabolic_score": "<number 0-100>",
+      "nocturnal_hypo_event_count": "<integer>",
+      "nocturnal_hypo_avg_duration_minutes": "<number>"
+    },
+    "rolling_7_day": {
+      "average_glucose_mgdl": "<number>",
+      "tir_percent": "<number>",
+      "stability_score": "<number>",
+      "metabolic_score": "<number>"
+    },
+    "trend": "<improving | stable | worsening — based on 7d vs prior 7d delta>",
+    "recent_significant_events": [
+      {
+        "type": "<spike | drop | nocturnal_hypo | sustained_high | sustained_low>",
+        "started_at": "<epoch_seconds>",
+        "duration_minutes": "<number>",
+        "peak_or_trough_mgdl": "<number>",
+        "context": "<post-meal | overnight | exercise | unknown>"
+      }
+    ],
+    "control_classification": "<Excellent | Good | Fair | Poor — derived from TIR and CV>"
+  },
+
+  "glucometer": {
+    "_doc": "Manual glucose readings — slot-aware aggregates from Glucometer.data_points and rule-engine pipelines.",
+    "device_name": "<string>",
+    "is_connected": "<boolean>",
+    "total_readings_30_day": "<integer>",
+    "last_reading": {
+      "value_mgdl": "<number>",
+      "slot": "<Pre Breakfast | Post Breakfast | Pre Lunch | Post Lunch | Pre Dinner | Post Dinner | Fasting | Other>",
+      "timestamp": "<epoch_seconds>"
+    },
+    "averages_mgdl": {
+      "last_7_days": "<number>",
+      "last_14_days": "<number>",
+      "last_30_days": "<number>"
+    },
+    "slot_averages_30_day_mgdl": {
+      "Pre Breakfast": "<number>",
+      "Post Breakfast": "<number>",
+      "Pre Lunch": "<number>",
+      "Post Lunch": "<number>",
+      "Pre Dinner": "<number>",
+      "Post Dinner": "<number>",
+      "Fasting": "<number>"
+    },
+    "max_today": { "value_mgdl": "<number>", "slot": "<string>", "timestamp": "<epoch_seconds>" },
+    "diabetes_target_range": "<string e.g. '70-180' or '70-140'>"
+  },
+
+  "smbg_guideline": {
+    "_doc": "Active SMBG plan (if SMBGGuideline collection is implemented).",
+    "active": {
+      "frequency": "<everyday | selected_days>",
+      "scheduled_slots": ["<slot enum + time, e.g. 'Pre Breakfast 07:00 AM'>"],
+      "started_at": "<epoch_seconds>",
+      "added_by": "<doctor | coordinator | patient>",
+      "notes": "<string>"
+    },
+    "adherence_30_day": {
+      "scheduled_doses": "<integer>",
+      "completed": "<integer>",
+      "missed": "<integer>",
+      "adherence_rate_percent": "<number>"
+    }
+  },
+
+  "blood_pressure": {
+    "_doc": "Aggregates from BloodPressure.data_points monthly buckets.",
+    "total_readings_30_day": "<integer>",
+    "last_reading": {
+      "systolic": "<integer>",
+      "diastolic": "<integer>",
+      "timestamp": "<epoch_seconds>"
+    },
+    "averages": {
+      "last_7_days": { "systolic": "<number>", "diastolic": "<number>" },
+      "last_14_days": { "systolic": "<number>", "diastolic": "<number>" },
+      "last_30_days": { "systolic": "<number>", "diastolic": "<number>" }
+    },
+    "category": "<Normal | Elevated | Stage 1 Hypertension | Stage 2 Hypertension | Hypertensive Crisis — ACC/AHA classification>",
+    "trend": "<improving | stable | worsening>"
+  },
+
+  "face_scan": {
+    "_doc": "Latest snapshot + 14-day wellness aggregates from FaceScan collection.",
+    "total_scans": "<integer>",
+    "latest_scan": {
+      "scanned_at": "<epoch_seconds>",
+      "wellness_index": "<number>",
+      "wellness_level": "<string>",
+      "stress_level": "<Low | Medium | High>",
+      "stress_index": "<number>",
+      "pulse_rate_bpm": "<number>",
+      "respiration_rate_bpm": "<number>",
+      "oxygen_saturation_percent": "<number>",
+      "blood_pressure": { "systolic": "<number>", "diastolic": "<number>" },
+      "heart_age_years": "<number>",
+      "hba1c_percent": "<number>",
+      "hemoglobin_gdl": "<number>"
+    },
+    "rolling_14_day": {
+      "avg_wellness_index": "<number>",
+      "avg_stress_index": "<number>",
+      "wellness_trend": "<improving | stable | worsening>"
+    },
+    "risk_indicators": {
+      "diabetes_risk": "<low | medium | high>",
+      "hypertension_risk": "<low | medium | high>",
+      "ascvd_risk": "<low | medium | high>",
+      "ascvd_risk_level": "<string>"
+    }
+  },
+
+  "nutrition": {
+    "_doc": "Last N meals + weekly/monthly aggregates. Pulls from UserMeal + day-wise pipeline + FoodScoreCalculator.",
+    "last_10_meals": [
+      {
+        "meal_id": "<ObjectId>",
+        "logged_at": "<epoch_seconds>",
+        "meal_type": "<breakfast | lunch | dinner | snacks>",
+        "meal_name": "<string>",
+        "calories": "<number>",
+        "protein_g": "<number>",
+        "carbs_g": "<number>",
+        "fat_g": "<number>",
+        "glycemic_load": "<number>",
+        "glycemic_category": "<low | medium | high>",
+        "food_score": "<number 1-10>",
+        "post_meal_glucose_peak_mgdl": "<number, if CGM data present>"
+      }
+    ],
+    "rolling_7_day_averages_per_day": {
+      "calories_kcal": "<number>",
+      "protein_g": "<number>",
+      "carbs_g": "<number>",
+      "fat_g": "<number>",
+      "fiber_g": "<number>",
+      "sugar_g": "<number>",
+      "sodium_mg": "<number>",
+      "glycemic_load": "<number>",
+      "average_food_score": "<number 1-10>"
+    },
+    "rolling_30_day_summary": {
+      "total_meals_logged": "<integer>",
+      "logging_consistency_percent": "<number — meals per day vs expected 3>",
+      "top_zone_meal_count": "<integer — food_score >= 6>",
+      "bottom_zone_meal_count": "<integer — food_score < 5>",
+      "calorie_goal_compliance_percent": "<number — days within ±10% of weight_loss_calories>"
+    },
+    "frequent_foods": [
+      { "name": "<string>", "occurrences": "<integer>", "avg_food_score": "<number>" }
+    ],
+    "flagged_foods": [
+      { "name": "<string>", "reason": "<spike-trigger | very-low-score | excessive-sodium>" }
+    ]
+  },
+
+  "physical_activity": {
+    "_doc": "PatientActivity logs + HealthKitActivity aggregates.",
+    "last_10_activities": [
+      {
+        "activity_name": "<string>",
+        "duration_minutes": "<number>",
+        "time_of_activity": "<Morning | Afternoon | Evening | Night>",
+        "logged_at": "<epoch_seconds>"
+      }
+    ],
+    "weekly_summary": {
+      "total_minutes": "<number>",
+      "session_count": "<integer>",
+      "most_frequent_activities": ["<string>"]
+    },
+    "healthkit_30_day": {
+      "avg_daily_steps": "<integer>",
+      "avg_daily_active_calories_kcal": "<number>",
+      "avg_daily_sleep_minutes": "<number>",
+      "days_with_data": "<integer>"
+    }
+  },
+
+  "medications": {
+    "_doc": "Active prescriptions + adherence from Medication.history.",
+    "active": [
+      {
+        "medication_id": "<ObjectId>",
+        "name": "<string>",
+        "frequency": "<everyday | selected_days>",
+        "days": ["<sunday..saturday>"],
+        "intake_times": ["<HH:MM AM/PM>"],
+        "started_on": "<epoch_seconds>",
+        "added_by": "<doctor | coordinator | patient>"
+      }
+    ],
+    "adherence_30_day": {
+      "total_scheduled_doses": "<integer>",
+      "taken": "<integer>",
+      "forgotten": "<integer>",
+      "no_action": "<integer>",
+      "adherence_rate_percent": "<number>"
+    },
+    "trend": "<improving | stable | worsening>",
+    "recent_changes": [
+      { "medication_name": "<string>", "change": "<started | stopped | dose-changed>", "at": "<epoch_seconds>" }
+    ]
+  },
+
+  "symptoms": {
+    "_doc": "Last 30 days of SymptomLog data, deduplicated and severity-summarized.",
+    "logs_in_last_30_days": "<integer>",
+    "most_common": [
+      { "symptom": "<pain | nausea | fatigue | cough | dizziness | rash | no_energy | fever>", "occurrences": "<integer>", "avg_severity": "<number 1-10>" }
+    ],
+    "latest_log": {
+      "symptoms": ["<string>"],
+      "severity": "<integer 1-10>",
+      "notes": "<string>",
+      "logged_at": "<epoch_seconds>"
+    },
+    "average_severity_30_day": "<number>"
+  },
+
+  "scale_parameters": {
+    "_doc": "ScaleParameter.parameters — latest + trend.",
+    "latest": {
+      "weight_kg": "<number>",
+      "bmi": "<number>",
+      "body_fat_percent": "<number>",
+      "muscle_mass_kg": "<number>",
+      "bmr_kcal": "<number>",
+      "whr": "<number>",
+      "measured_at": "<epoch_seconds>"
+    },
+    "trend_30_day": {
+      "weight_change_kg": "<number — negative = loss>",
+      "body_fat_change_percent": "<number>",
+      "trend": "<losing | maintaining | gaining>"
+    }
+  },
+
+  "lab_reports": {
+    "_doc": "PatientReport — count, latest summary, organ panel mapping (Liver/Kidney/Pancreas).",
+    "total_uploaded": "<integer>",
+    "latest_report": {
+      "report_id": "<ObjectId>",
+      "uploaded_at": "<epoch_seconds>",
+      "one_liner_summary": "<string>",
+      "detailed_summary": "<string — truncate to 500 chars>"
+    },
+    "organ_panels": {
+      "liver": {
+        "ast_iu_l": "<number>",
+        "alt_iu_l": "<number>",
+        "alp_iu_l": "<number>",
+        "bilirubin_total_mgdl": "<number>",
+        "albumin_gdl": "<number>",
+        "status": "<normal | mildly_elevated | abnormal>"
+      },
+      "kidney": {
+        "creatinine_mgdl": "<number>",
+        "urea_mgdl": "<number>",
+        "egfr_ml_min": "<number>",
+        "uric_acid_mgdl": "<number>",
+        "status": "<normal | mildly_impaired | abnormal>"
+      },
+      "pancreas": {
+        "fasting_glucose_mgdl": "<number>",
+        "hba1c_percent": "<number>",
+        "estimated_avg_glucose_mgdl": "<number>",
+        "status": "<normal | prediabetic | diabetic | uncontrolled>"
+      }
+    },
+    "recent_abnormal_findings": [
+      { "parameter": "<string>", "value": "<number>", "reference_range": "<string>", "severity": "<mild | moderate | severe>" }
+    ]
+  },
+
+  "consultations": {
+    "_doc": "DoctorConsultation history.",
+    "total_count": "<integer>",
+    "completed_count": "<integer>",
+    "pending_count": "<integer>",
+    "last_consultation": {
+      "consultation_id": "<ObjectId>",
+      "doctor_name": "<string>",
+      "completed_at": "<epoch_seconds>",
+      "had_voice_note": "<boolean>",
+      "had_text_note": "<boolean>"
+    }
+  },
+
+  "prescriptions": {
+    "_doc": "Prescription uploads (file count only — not parsed content).",
+    "total_uploaded": "<integer>",
+    "last_uploaded_at": "<epoch_seconds>"
+  },
+
+  "derived_health_signals": {
+    "_doc": "Server-computed health classifications and narrative cues. The digital-twin LLM should treat these as the patient's current state.",
+    "diabetes_control": "<Excellent | Good | Fair | Poor | Not Applicable>",
+    "cardiovascular_risk": "<Low | Moderate | High | Very High>",
+    "metabolic_health_score": "<number 0-100 — composite>",
+    "lifestyle_quality_score": "<number 0-100 — composite of activity + nutrition + sleep>",
+    "key_concerns": [
+      "<string — e.g., 'Frequent post-dinner glucose spikes above 200 mg/dL'>"
+    ],
+    "recent_wins": [
+      "<string — e.g., 'Lost 1.8 kg in last 30 days', 'Medication adherence improved to 92%'>"
+    ],
+    "behavioral_flags": [
+      "<string — e.g., 'Skipping breakfast 4 of last 7 days', 'No physical activity logged in 5 days'>"
+    ]
+  },
+
+  "narrative_summary": {
+    "_doc": "Human-language paragraph summary auto-generated from the structured fields above. Used as the FIRST chunk injected into the LLM context for fast situational awareness.",
+    "short_summary": "<string — 1-2 sentences, e.g. '47-year-old male with Type 2 diabetes (HbA1c 7.4%), moderate exercise level, currently on metformin and glimepiride.'>",
+    "detailed_summary": "<string — 4-6 sentences covering current control, lifestyle, medication adherence, recent trends, and key concerns>"
+  }
+}

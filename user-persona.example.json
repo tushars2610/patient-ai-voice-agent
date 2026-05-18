@@ -1,0 +1,575 @@
+{
+  "_meta": {
+    "schema_version": "1.0.0",
+    "user_id": "65f2b8e4a3c1d4e5f6a7b8c9",
+    "generated_at": 1745712000,
+    "valid_until": 1745798400,
+    "feature_completeness": {
+      "has_cgm": true,
+      "has_glucometer": true,
+      "has_blood_pressure": true,
+      "has_face_scan": true,
+      "has_meals": true,
+      "has_activity": true,
+      "has_healthkit": true,
+      "has_medications": true,
+      "has_symptoms": true,
+      "has_scale_parameters": true,
+      "has_lab_reports": true,
+      "has_smbg_guideline": false
+    }
+  },
+
+  "identity": {
+    "first_name": "Rohan",
+    "last_name": "Mehta",
+    "age_years": 47,
+    "gender": "Male",
+    "language": "en",
+    "timezone": "Asia/Kolkata",
+    "country_code": "+91",
+    "anthropometry": {
+      "height_cm": 174,
+      "weight_kg": 84.2,
+      "bmi": 27.8,
+      "bmi_category": "Overweight",
+      "bmr_kcal": 1755,
+      "maintenance_calories_kcal": 2719,
+      "weight_loss_calories_kcal": 2219
+    }
+  },
+
+  "clinical_context": {
+    "primary_goal": "Managing diabetes & weight",
+    "diet_type": ["Vegetarian", "Low glycemic"],
+    "allergies_and_restrictions": ["Lactose intolerance"],
+    "diagnoses": ["Type 2 Diabetes", "Stage 1 Hypertension"],
+    "is_diabetic": true,
+    "exercise_frequency": "LIGHT",
+    "ethnicity": "South Asian"
+  },
+
+  "care_team": {
+    "assigned_doctor": {
+      "doctor_id": "65a1b2c3d4e5f6789a0b1c2d",
+      "name": "Dr. Priya Sharma",
+      "specialization": "Endocrinologist"
+    },
+    "current_program": {
+      "program_id": "65a1b2c3d4e5f6789a0b1c2e",
+      "program_name": "YHealth Premium 6-Month",
+      "program_type": "paid",
+      "enrollment_date": 1737187200,
+      "expiry_date": 1752825600,
+      "days_remaining": 81
+    },
+    "is_mrp_enrolled": true,
+    "feature_usage_summary": {
+      "face_scan": { "remaining": 12, "limit": 30, "frequency": "monthly" },
+      "food_log": { "remaining": 18, "limit": 25, "frequency": "daily" },
+      "digital_twin": { "remaining": 7, "limit": 10, "frequency": "daily" },
+      "doctor_consultation": { "remaining": 1, "limit": 4, "frequency": "monthly" }
+    }
+  },
+
+  "engagement": {
+    "registered_at": 1721260800,
+    "last_active_at": 1745692800,
+    "days_since_registration": 283,
+    "days_since_last_active": 1,
+    "onboarding_completed": true,
+    "first_facescan_completed": true,
+    "first_report_uploaded": true,
+    "first_prescription_uploaded": true,
+    "preferred_notification_categories": ["CGM", "Food", "Medicine"]
+  },
+
+  "cgm": {
+    "active_sensor": {
+      "device_name": "Freestyle Libre 3",
+      "mac_address": "AA:BB:CC:11:22:33",
+      "installed_at": 1745020800,
+      "expires_at": 1746230400,
+      "days_remaining": 6,
+      "is_active": true
+    },
+    "rolling_30_day": {
+      "average_glucose_mgdl": 158.4,
+      "tir_percent": 62.1,
+      "tar_level1_percent": 31.2,
+      "tbr_level1_percent": 6.7,
+      "mage_mgdl": 76.3,
+      "glucose_variability_cv_percent": 33.8,
+      "stability_score": 71.5,
+      "average_metabolic_score": 68.2,
+      "nocturnal_hypo_event_count": 4,
+      "nocturnal_hypo_avg_duration_minutes": 22.5
+    },
+    "rolling_7_day": {
+      "average_glucose_mgdl": 152.7,
+      "tir_percent": 67.4,
+      "stability_score": 74.8,
+      "metabolic_score": 72.1
+    },
+    "trend": "improving",
+    "recent_significant_events": [
+      {
+        "type": "spike",
+        "started_at": 1745634600,
+        "duration_minutes": 88,
+        "peak_or_trough_mgdl": 248,
+        "context": "post-meal"
+      },
+      {
+        "type": "nocturnal_hypo",
+        "started_at": 1745462700,
+        "duration_minutes": 35,
+        "peak_or_trough_mgdl": 62,
+        "context": "overnight"
+      },
+      {
+        "type": "drop",
+        "started_at": 1745331000,
+        "duration_minutes": 18,
+        "peak_or_trough_mgdl": 68,
+        "context": "exercise"
+      }
+    ],
+    "control_classification": "Fair"
+  },
+
+  "glucometer": {
+    "device_name": "Accu-Chek Active",
+    "is_connected": true,
+    "total_readings_30_day": 47,
+    "last_reading": {
+      "value_mgdl": 134,
+      "slot": "Pre Dinner",
+      "timestamp": 1745688600
+    },
+    "averages_mgdl": {
+      "last_7_days": 148.3,
+      "last_14_days": 152.9,
+      "last_30_days": 156.2
+    },
+    "slot_averages_30_day_mgdl": {
+      "Pre Breakfast": 122.4,
+      "Post Breakfast": 168.7,
+      "Pre Lunch": 138.1,
+      "Post Lunch": 184.5,
+      "Pre Dinner": 142.6,
+      "Post Dinner": 196.3,
+      "Fasting": 118.9
+    },
+    "max_today": { "value_mgdl": 203, "slot": "Post Lunch", "timestamp": 1745670600 },
+    "diabetes_target_range": "70-180"
+  },
+
+  "smbg_guideline": null,
+
+  "blood_pressure": {
+    "total_readings_30_day": 24,
+    "last_reading": {
+      "systolic": 138,
+      "diastolic": 86,
+      "timestamp": 1745683200
+    },
+    "averages": {
+      "last_7_days": { "systolic": 134.6, "diastolic": 84.2 },
+      "last_14_days": { "systolic": 136.1, "diastolic": 85.8 },
+      "last_30_days": { "systolic": 137.5, "diastolic": 87.1 }
+    },
+    "category": "Stage 1 Hypertension",
+    "trend": "improving"
+  },
+
+  "face_scan": {
+    "total_scans": 18,
+    "latest_scan": {
+      "scanned_at": 1745625600,
+      "wellness_index": 72,
+      "wellness_level": "Good",
+      "stress_level": "Medium",
+      "stress_index": 4.2,
+      "pulse_rate_bpm": 78,
+      "respiration_rate_bpm": 16,
+      "oxygen_saturation_percent": 97,
+      "blood_pressure": { "systolic": 132, "diastolic": 84 },
+      "heart_age_years": 51,
+      "hba1c_percent": 7.4,
+      "hemoglobin_gdl": 14.1
+    },
+    "rolling_14_day": {
+      "avg_wellness_index": 70.8,
+      "avg_stress_index": 4.6,
+      "wellness_trend": "improving"
+    },
+    "risk_indicators": {
+      "diabetes_risk": "high",
+      "hypertension_risk": "medium",
+      "ascvd_risk": "medium",
+      "ascvd_risk_level": "Borderline (10-yr 8.2%)"
+    }
+  },
+
+  "nutrition": {
+    "last_10_meals": [
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd1",
+        "logged_at": 1745688000,
+        "meal_type": "dinner",
+        "meal_name": "Roti, dal tadka, palak paneer, salad",
+        "calories": 612,
+        "protein_g": 28.4,
+        "carbs_g": 78.2,
+        "fat_g": 19.6,
+        "glycemic_load": 22.8,
+        "glycemic_category": "medium",
+        "food_score": 6,
+        "post_meal_glucose_peak_mgdl": 178
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd2",
+        "logged_at": 1745672400,
+        "meal_type": "lunch",
+        "meal_name": "Brown rice, rajma, mixed veg, curd",
+        "calories": 548,
+        "protein_g": 22.1,
+        "carbs_g": 84.3,
+        "fat_g": 12.4,
+        "glycemic_load": 28.6,
+        "glycemic_category": "high",
+        "food_score": 4,
+        "post_meal_glucose_peak_mgdl": 211
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd3",
+        "logged_at": 1745655000,
+        "meal_type": "snacks",
+        "meal_name": "Roasted chana + green tea",
+        "calories": 142,
+        "protein_g": 8.6,
+        "carbs_g": 18.2,
+        "fat_g": 3.1,
+        "glycemic_load": 7.4,
+        "glycemic_category": "low",
+        "food_score": 9,
+        "post_meal_glucose_peak_mgdl": 138
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd4",
+        "logged_at": 1745640600,
+        "meal_type": "breakfast",
+        "meal_name": "Vegetable upma + sambhar",
+        "calories": 384,
+        "protein_g": 11.2,
+        "carbs_g": 58.4,
+        "fat_g": 9.8,
+        "glycemic_load": 19.7,
+        "glycemic_category": "medium",
+        "food_score": 6,
+        "post_meal_glucose_peak_mgdl": 165
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd5",
+        "logged_at": 1745601600,
+        "meal_type": "dinner",
+        "meal_name": "Paneer tikka, jeera rice, dal",
+        "calories": 698,
+        "protein_g": 32.6,
+        "carbs_g": 76.4,
+        "fat_g": 26.1,
+        "glycemic_load": 24.3,
+        "glycemic_category": "medium",
+        "food_score": 5,
+        "post_meal_glucose_peak_mgdl": 192
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd6",
+        "logged_at": 1745586000,
+        "meal_type": "lunch",
+        "meal_name": "Mixed veg curry, 2 chapatis, salad",
+        "calories": 472,
+        "protein_g": 15.8,
+        "carbs_g": 64.2,
+        "fat_g": 14.6,
+        "glycemic_load": 18.4,
+        "glycemic_category": "medium",
+        "food_score": 7,
+        "post_meal_glucose_peak_mgdl": 168
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd7",
+        "logged_at": 1745568600,
+        "meal_type": "breakfast",
+        "meal_name": "Oats with banana and almonds",
+        "calories": 318,
+        "protein_g": 9.4,
+        "carbs_g": 48.1,
+        "fat_g": 8.2,
+        "glycemic_load": 14.6,
+        "glycemic_category": "low",
+        "food_score": 8,
+        "post_meal_glucose_peak_mgdl": 152
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd8",
+        "logged_at": 1745515200,
+        "meal_type": "dinner",
+        "meal_name": "White rice, sambhar, papad, curd",
+        "calories": 534,
+        "protein_g": 14.2,
+        "carbs_g": 92.6,
+        "fat_g": 8.4,
+        "glycemic_load": 34.8,
+        "glycemic_category": "high",
+        "food_score": 3,
+        "post_meal_glucose_peak_mgdl": 226
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcd9",
+        "logged_at": 1745499600,
+        "meal_type": "lunch",
+        "meal_name": "Chana masala, jeera rice, raita",
+        "calories": 596,
+        "protein_g": 19.4,
+        "carbs_g": 88.3,
+        "fat_g": 14.8,
+        "glycemic_load": 27.1,
+        "glycemic_category": "high",
+        "food_score": 4,
+        "post_meal_glucose_peak_mgdl": 204
+      },
+      {
+        "meal_id": "65f3a1b2c3d4e5f6789abcda",
+        "logged_at": 1745482200,
+        "meal_type": "breakfast",
+        "meal_name": "2 idlis + sambhar + coconut chutney",
+        "calories": 286,
+        "protein_g": 8.6,
+        "carbs_g": 52.4,
+        "fat_g": 4.2,
+        "glycemic_load": 18.9,
+        "glycemic_category": "medium",
+        "food_score": 6,
+        "post_meal_glucose_peak_mgdl": 162
+      }
+    ],
+    "rolling_7_day_averages_per_day": {
+      "calories_kcal": 1948,
+      "protein_g": 64.2,
+      "carbs_g": 264.8,
+      "fat_g": 58.6,
+      "fiber_g": 28.4,
+      "sugar_g": 42.8,
+      "sodium_mg": 2840,
+      "glycemic_load": 96.4,
+      "average_food_score": 5.6
+    },
+    "rolling_30_day_summary": {
+      "total_meals_logged": 76,
+      "logging_consistency_percent": 84.4,
+      "top_zone_meal_count": 31,
+      "bottom_zone_meal_count": 18,
+      "calorie_goal_compliance_percent": 62.1
+    },
+    "frequent_foods": [
+      { "name": "Dal tadka", "occurrences": 14, "avg_food_score": 7.2 },
+      { "name": "Brown rice", "occurrences": 12, "avg_food_score": 6.5 },
+      { "name": "Mixed veg curry", "occurrences": 10, "avg_food_score": 7.8 },
+      { "name": "Chapati", "occurrences": 24, "avg_food_score": 6.8 }
+    ],
+    "flagged_foods": [
+      { "name": "White rice", "reason": "spike-trigger" },
+      { "name": "Chana masala (large portion)", "reason": "spike-trigger" },
+      { "name": "Sambhar with papad", "reason": "excessive-sodium" }
+    ]
+  },
+
+  "physical_activity": {
+    "last_10_activities": [
+      { "activity_name": "Brisk walking", "duration_minutes": 38, "time_of_activity": "Morning", "logged_at": 1745645400 },
+      { "activity_name": "Yoga", "duration_minutes": 45, "time_of_activity": "Morning", "logged_at": 1745559000 },
+      { "activity_name": "Brisk walking", "duration_minutes": 32, "time_of_activity": "Evening", "logged_at": 1745486400 },
+      { "activity_name": "Cycling", "duration_minutes": 28, "time_of_activity": "Morning", "logged_at": 1745399400 },
+      { "activity_name": "Brisk walking", "duration_minutes": 41, "time_of_activity": "Morning", "logged_at": 1745313000 },
+      { "activity_name": "Yoga", "duration_minutes": 50, "time_of_activity": "Morning", "logged_at": 1745228400 },
+      { "activity_name": "Brisk walking", "duration_minutes": 36, "time_of_activity": "Evening", "logged_at": 1745140800 },
+      { "activity_name": "Strength training", "duration_minutes": 25, "time_of_activity": "Evening", "logged_at": 1745054400 },
+      { "activity_name": "Brisk walking", "duration_minutes": 30, "time_of_activity": "Morning", "logged_at": 1744968000 },
+      { "activity_name": "Yoga", "duration_minutes": 40, "time_of_activity": "Morning", "logged_at": 1744881600 }
+    ],
+    "weekly_summary": {
+      "total_minutes": 184,
+      "session_count": 5,
+      "most_frequent_activities": ["Brisk walking", "Yoga"]
+    },
+    "healthkit_30_day": {
+      "avg_daily_steps": 6842,
+      "avg_daily_active_calories_kcal": 348,
+      "avg_daily_sleep_minutes": 387,
+      "days_with_data": 28
+    }
+  },
+
+  "medications": {
+    "active": [
+      {
+        "medication_id": "65f3a1b2c3d4e5f6789abcdb",
+        "name": "Metformin 500mg",
+        "frequency": "everyday",
+        "days": ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+        "intake_times": ["08:00 AM", "08:00 PM"],
+        "started_on": 1737187200,
+        "added_by": "doctor"
+      },
+      {
+        "medication_id": "65f3a1b2c3d4e5f6789abcdc",
+        "name": "Glimepiride 1mg",
+        "frequency": "everyday",
+        "days": ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+        "intake_times": ["08:00 AM"],
+        "started_on": 1737187200,
+        "added_by": "doctor"
+      },
+      {
+        "medication_id": "65f3a1b2c3d4e5f6789abcdd",
+        "name": "Telmisartan 40mg",
+        "frequency": "everyday",
+        "days": ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"],
+        "intake_times": ["09:00 AM"],
+        "started_on": 1739779200,
+        "added_by": "doctor"
+      }
+    ],
+    "adherence_30_day": {
+      "total_scheduled_doses": 120,
+      "taken": 104,
+      "forgotten": 11,
+      "no_action": 5,
+      "adherence_rate_percent": 86.7
+    },
+    "trend": "stable",
+    "recent_changes": [
+      { "medication_name": "Telmisartan 40mg", "change": "started", "at": 1739779200 }
+    ]
+  },
+
+  "symptoms": {
+    "logs_in_last_30_days": 8,
+    "most_common": [
+      { "symptom": "fatigue", "occurrences": 5, "avg_severity": 4.2 },
+      { "symptom": "dizziness", "occurrences": 2, "avg_severity": 3.5 },
+      { "symptom": "no_energy", "occurrences": 1, "avg_severity": 6 }
+    ],
+    "latest_log": {
+      "symptoms": ["fatigue"],
+      "severity": 4,
+      "notes": "Felt drained after lunch — possibly post-prandial",
+      "logged_at": 1745672400
+    },
+    "average_severity_30_day": 4.1
+  },
+
+  "scale_parameters": {
+    "latest": {
+      "weight_kg": 84.2,
+      "bmi": 27.8,
+      "body_fat_percent": 26.4,
+      "muscle_mass_kg": 31.8,
+      "bmr_kcal": 1755,
+      "whr": 0.94,
+      "measured_at": 1745625600
+    },
+    "trend_30_day": {
+      "weight_change_kg": -1.6,
+      "body_fat_change_percent": -0.8,
+      "trend": "losing"
+    }
+  },
+
+  "lab_reports": {
+    "total_uploaded": 4,
+    "latest_report": {
+      "report_id": "65f3a1b2c3d4e5f6789abcde",
+      "uploaded_at": 1744070400,
+      "one_liner_summary": "HbA1c 7.4% indicating moderately controlled diabetes; mildly elevated LDL; liver and kidney function within normal limits.",
+      "detailed_summary": "Patient's HbA1c at 7.4% (target <7%) reflects fair glycemic control over the past 3 months. Lipid profile shows LDL at 132 mg/dL (above optimal 100 mg/dL) and triglycerides borderline-high at 168 mg/dL. HDL acceptable at 46 mg/dL. Liver enzymes (AST 26, ALT 31) and kidney markers (creatinine 0.92, eGFR 96) are within normal ranges. Recommend dietary review for lipid management and continued glycemic optimization."
+    },
+    "organ_panels": {
+      "liver": {
+        "ast_iu_l": 26,
+        "alt_iu_l": 31,
+        "alp_iu_l": 78,
+        "bilirubin_total_mgdl": 0.7,
+        "albumin_gdl": 4.4,
+        "status": "normal"
+      },
+      "kidney": {
+        "creatinine_mgdl": 0.92,
+        "urea_mgdl": 28,
+        "egfr_ml_min": 96,
+        "uric_acid_mgdl": 5.8,
+        "status": "normal"
+      },
+      "pancreas": {
+        "fasting_glucose_mgdl": 138,
+        "hba1c_percent": 7.4,
+        "estimated_avg_glucose_mgdl": 166,
+        "status": "diabetic"
+      }
+    },
+    "recent_abnormal_findings": [
+      { "parameter": "LDL Cholesterol", "value": 132, "reference_range": "<100 mg/dL", "severity": "mild" },
+      { "parameter": "Triglycerides", "value": 168, "reference_range": "<150 mg/dL", "severity": "mild" },
+      { "parameter": "HbA1c", "value": 7.4, "reference_range": "<5.7% (normal), <7% (target for diabetics)", "severity": "moderate" }
+    ]
+  },
+
+  "consultations": {
+    "total_count": 6,
+    "completed_count": 5,
+    "pending_count": 1,
+    "last_consultation": {
+      "consultation_id": "65f3a1b2c3d4e5f6789abcdf",
+      "doctor_name": "Dr. Priya Sharma",
+      "completed_at": 1744156800,
+      "had_voice_note": true,
+      "had_text_note": true
+    }
+  },
+
+  "prescriptions": {
+    "total_uploaded": 3,
+    "last_uploaded_at": 1742860800
+  },
+
+  "derived_health_signals": {
+    "diabetes_control": "Fair",
+    "cardiovascular_risk": "Moderate",
+    "metabolic_health_score": 68,
+    "lifestyle_quality_score": 62,
+    "key_concerns": [
+      "Post-lunch and post-dinner glucose frequently exceeds 200 mg/dL — high glycemic-load lunches (rice + dal combos) are the dominant trigger",
+      "Stage 1 hypertension persists despite Telmisartan — average BP 137/87 over 30 days",
+      "4 nocturnal hypoglycemic episodes in last 30 days — possibly tied to evening Glimepiride dose",
+      "LDL cholesterol at 132 mg/dL above target"
+    ],
+    "recent_wins": [
+      "Lost 1.6 kg in last 30 days while maintaining muscle mass",
+      "TIR improved from 58% to 67% over the last 7 days vs prior 7 days",
+      "Medication adherence holding steady at ~87%",
+      "Wellness index trend on face scans is improving"
+    ],
+    "behavioral_flags": [
+      "Skipped breakfast 3 of last 7 days",
+      "No physical activity logged in last 2 days",
+      "Calorie target overshoot on 38% of days in last 30 days"
+    ]
+  },
+
+  "narrative_summary": {
+    "short_summary": "47-year-old South Asian male with Type 2 Diabetes and Stage 1 Hypertension; HbA1c 7.4%, BMI 27.8 (overweight). On Metformin, Glimepiride, and Telmisartan with ~87% adherence over the last 30 days.",
+    "detailed_summary": "Rohan is moderately controlled — last 30-day average glucose is 158 mg/dL with TIR at 62%, but 7-day TIR has improved to 67%, suggesting a positive trend. His main glycemic challenges are post-prandial spikes after rice-heavy lunches and dinners (peaks of 200-226 mg/dL), and 4 nocturnal hypos in the last month likely linked to evening Glimepiride. He walks briskly and does yoga ~5 sessions/week (184 min/week — light activity tier), has lost 1.6 kg in 30 days, and is broadly compliant with medications. Blood pressure remains in Stage 1 Hypertension despite Telmisartan (avg 137/87). Lipid profile shows borderline-high LDL (132) and triglycerides (168). Recent face-scan trend in wellness index is improving, but cardiovascular risk remains moderate (10-yr ASCVD 8.2%). Key opportunities: lower lunch/dinner glycemic load, evaluate evening Glimepiride dose for nocturnal hypos, and add resistance training to improve LDL."
+  }
+}
