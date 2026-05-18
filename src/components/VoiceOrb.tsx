@@ -68,7 +68,7 @@ export default function VoiceOrb({ voiceState, isConnected, isReady, onToggle }:
   return (
     <div className="flex flex-col items-center gap-4">
       {/* Outer ambient glow */}
-      <div className="relative flex items-center justify-center" style={{ width: 200, height: 200 }}>
+      <div className="relative flex items-center justify-center w-44 h-44 sm:w-52 sm:h-52">
         
         {/* Ripple rings for active states */}
         {isActive && (
@@ -97,8 +97,9 @@ export default function VoiceOrb({ voiceState, isConnected, isReady, onToggle }:
           disabled={!isReady && voiceState === 'idle'}
           className="relative z-10 flex items-center justify-center rounded-full transition-all duration-300 select-none"
           style={{
-            width: 140,
-            height: 140,
+            width: '70%',
+            maxWidth: 140,
+            aspectRatio: '1 / 1',
             background: `radial-gradient(circle at 35% 35%, rgba(255,255,255,0.12), ${config.color})`,
             border: `2px solid ${config.borderColor}`,
             boxShadow: `0 0 40px ${config.glowColor}, inset 0 1px 0 rgba(255,255,255,0.1)`,

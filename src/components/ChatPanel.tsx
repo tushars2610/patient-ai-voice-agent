@@ -25,11 +25,12 @@ interface ChatPanelProps {
   isReady: boolean;
   onSend: (text: string) => void;
   onOpenSettings: () => void;
+  onVoiceToggle: () => void;
   showTextMode: boolean;
 }
 
 export default function ChatPanel({ 
-  messages, activeTranscript, isTyping, voiceState, isConnected, isReady, onSend, onOpenSettings, showTextMode 
+  messages, activeTranscript, isTyping, voiceState, isConnected, isReady, onSend, onOpenSettings, onVoiceToggle, showTextMode 
 }: ChatPanelProps) {
   const [input, setInput] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -119,13 +120,25 @@ export default function ChatPanel({
   };
 
   return (
-    <div className="flex flex-col h-full rounded-2xl overflow-hidden"
+    <div className="flex flex-col h-full min-h-0 rounded-2xl overflow-hidden"
       style={{ 
         background: 'rgba(15, 17, 23, 0.8)',
         border: '1px solid rgba(30, 39, 54, 0.8)',
-        minHeight: 500
       }}>
       
+      {/* Mobile voice button */}
+      {!showTextMode && isReady && (
+        <div className="px-4 py-3 border-b border-slate-800 block md:hidden">
+          <button
+            onClick={onVoiceToggle}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-slate-100 transition-all bg-slate-900/80 border border-slate-700 hover:bg-slate-800"
+          >
+            <span className="inline-flex h-3.5 w-3.5 rounded-full bg-sky-500" />
+            Use voice
+          </button>
+        </div>
+      )}
+
       {/* Chat header */}
       <div className="flex items-center justify-between px-4 py-3 border-b"
         style={{ borderColor: 'rgba(30, 39, 54, 0.8)' }}>
@@ -179,7 +192,7 @@ export default function ChatPanel({
               )}
             </div>
 
-            {isReady && (
+            {isReady && showTextMode && (
               <div className="w-full max-w-md">
                 <p className="text-xs text-slate-600 text-center mb-2">Suggested questions</p>
                 <div className="grid grid-cols-1 gap-2">

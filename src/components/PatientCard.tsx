@@ -81,7 +81,7 @@ export default function PatientCard({ patientData }: PatientCardProps) {
       </div>
 
       {/* Key metrics */}
-      <div className="p-4 grid grid-cols-2 gap-3">
+      <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* HbA1c */}
         {hba1c && (
           <div className="rounded-xl p-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
