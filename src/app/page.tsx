@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { PatientData } from '@/lib/patientTools';
 import VoiceOrb from '@/components/VoiceOrb';
 import ChatPanel from '@/components/ChatPanel';
@@ -23,6 +23,25 @@ export default function Home() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isTextMode, setIsTextMode] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+
+  useEffect(() => {
+    if (patientData) return;
+
+    const loadDefaultPatientData = async () => {
+      try {
+        const response = await fetch('/data/user-persona_example.json');
+        if (!response.ok) {
+          throw new Error('Unable to load default patient data');
+        }
+        const data = (await response.json()) as PatientData;
+        setPatientData(data);
+      } catch (error) {
+        console.error('Default patient data load failed:', error);
+      }
+    };
+
+    loadDefaultPatientData();
+  }, [patientData]);
   const textHistoryRef = useRef<Array<{ role: 'user' | 'model'; parts: Array<{ text?: string }> }>>([]);
 
   const addMessage = useCallback((text: string, isUser: boolean) => {
